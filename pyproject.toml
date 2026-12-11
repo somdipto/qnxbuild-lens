@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qnxbuild-lens"
+version = "0.1.0"
+description = "Static analysis for QNX Neutrino 8.0 .build (mkifs) scripts"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Dan Lab" }]
+keywords = ["qnx", "mkifs", "build", "static-analysis", "rtos"]
+
+[project.scripts]
+qnxbuild-lens = "qnxbuild_lens:main"
+
+[tool.setuptools]
+py-modules = ["qnxbuild_lens"]
