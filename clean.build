@@ -1,0 +1,19 @@
+# A small but realistic QNX 8.0 system image for QEMU x86_64.
+[search={QNX_TARGET}/x86_64/lib:/proc/boot]
+[virtual=x86_64,elf] .bootstrap = {
+    startup-x86_64 -v
+    PATH=/proc/boot:/bin LD_LIBRARY_PATH=/proc/boot:/lib
+    procnto-smp-instr
+}
+[+script] .script = {
+    #!/bin/sh
+    devc-ser8250 -e -b115200,115200 0x3f8,4
+    reopen /dev/ser1
+    waitfor /dev/ser1 4
+    exec 1</dev/ser1 2>&1
+    devc-pty &
+    if_up -p lo0
+    /proc/boot/hello
+}
+[type=link] /usr/lib/ldqnx.so.2=/proc/boot/libc.so
+[perms=0755] /proc/boot/hello = hello
