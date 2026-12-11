@@ -1,0 +1,12 @@
+# Every line below trips a different check.
+[virtual=x86_64,elf] .bootstrap = {
+    startup-x86_64 -v
+}
+[+script,+raw] .script = {
+    echo "no shebang here"
+}
+[type=link] /usr/lib/ldqnx.so.2=/proc/boot/libc.so
+[perms=999] /proc/boot/hello = hello
+[perms=0755] /proc/boot/hello = hello
+[image=0x0] empty = {
+}
